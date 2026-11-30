@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calor en Moratalaz · Resultados de la encuesta</title>
+<style>
+  :root { --blue:#257de0; --ink:#191919; --ink2:#666; --grid:#e7e7e7; --bg:#f9f9f9; --card:#fff;
+          --r1:#84b9f3; --r2:#519ced; --r3:#2370cd; --r4:#0f4a96; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.4; }
+  header { max-width:900px; margin:0 auto; padding:40px 20px 8px; }
+  h1 { font-size:2rem; margin:0 0 6px; }
+  header p { color:var(--ink2); margin:0 0 16px; }
+  nav { display:flex; flex-wrap:wrap; gap:6px; }
+  nav a { font-size:.8rem; color:var(--ink); background:#fff; border:1px solid var(--grid); border-radius:999px; padding:4px 10px; text-decoration:none; }
+  nav a:hover { border-color:var(--blue); color:var(--blue); }
+  main { max-width:900px; margin:0 auto; padding:12px 20px 40px; }
+  section { background:var(--card); border:1px solid var(--grid); border-radius:12px; padding:22px 22px 18px; margin:16px 0; scroll-margin-top:12px; }
+  h2 { font-size:1.1rem; margin:0 0 4px; }
+  .sub { color:var(--ink2); font-size:.85rem; margin:0 0 16px; }
+  .row { display:grid; grid-template-columns: minmax(120px, 38%) 1fr; gap:12px; align-items:center; margin:6px 0; }
+  .lab { font-size:.88rem; text-align:right; }
+  .track { position:relative; height:26px; display:flex; align-items:center; }
+  .bar { height:100%; background:var(--blue); border-radius:0 4px 4px 0; min-width:2px; transition:filter .15s; cursor:default; }
+  .val { font-size:.82rem; margin-left:8px; white-space:nowrap; }
+  .stack { display:flex; height:28px; width:100%; gap:2px; }
+  .seg { height:100%; display:flex; align-items:center; justify-content:center; font-size:.75rem; color:#fff; overflow:hidden; cursor:default; transition:filter .15s; }
+  .seg.s1 { color:#0b0b0b; }
+  .bar:hover, .seg:hover, .colbar:hover { filter:brightness(.85); }
+  .mean { font-size:.8rem; color:var(--ink2); margin-top:2px; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:.8rem; color:var(--ink2); margin-bottom:12px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-2px; }
+  .cols { display:flex; align-items:flex-end; gap:14px; height:220px; border-bottom:1px solid #c2c2c2; padding:0 8px; }
+  .col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .colbar { width:70%; background:var(--blue); border-radius:4px 4px 0 0; min-height:2px; cursor:default; transition:filter .15s; }
+  .colval { font-size:.82rem; margin-bottom:4px; }
+  .collabs { display:flex; gap:14px; padding:0 8px; }
+  .collabs div { flex:1; text-align:center; font-size:.85rem; color:var(--ink2); padding-top:4px; }
+  .toggle { display:inline-flex; border:1px solid var(--grid); border-radius:999px; overflow:hidden; margin-top:12px; }
+  .toggle button { border:0; background:#fff; padding:5px 12px; font:inherit; font-size:.8rem; cursor:pointer; color:var(--ink2); }
+  .toggle button.on { background:var(--ink); color:#fff; }
+  #tip { position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:.8rem; padding:6px 9px; border-radius:6px; opacity:0; transition:opacity .1s; max-width:260px; z-index:10; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 40px; color:var(--ink2); font-size:.8rem; }
+  @media (max-width:600px) { .row { grid-template-columns: 1fr; gap:2px; } .lab { text-align:left; } h1 { font-size:1.5rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Calor en Moratalaz</h1>
+  <p>Resultados de la encuesta · <strong id="n"></strong> respuestas (28 de octubre – 4 de noviembre de 2026). Pasa el cursor (o toca) sobre las barras para ver el detalle.</p>
+  <div class="toggle" id="mode"><button data-m="n" class="on">Número de personas</button><button data-m="p">Porcentaje</button></div>
+  <nav id="nav" style="margin-top:14px"></nav>
+</header>
+<main id="main"></main>
+<footer>Fuente: encuesta «Calor en Moratalaz». Elaboración propia. En las preguntas de respuesta múltiple una persona puede elegir varias opciones. La pregunta abierta sobre lugares se ha agrupado por temas.</footer>
+<div id="tip"></div>
+<script>
+const DATA = {"n": 133, "charts": [{"type": "bar", "title": "¿Qué edad tienes?", "subtitle": "133 respuestas", "labels": ["Menos de 18", "18–25", "26–35", "36–50", "51–65", "Más de 65"], "values": [3, 3, 8, 62, 29, 28], "base": 133}, {"type": "bar", "title": "¿Qué relación tienes actualmente con Moratalaz?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["Vivo en Moratalaz", "Trabajo o estudio en Moratalaz", "Vengo con frecuencia por ocio, compras o gestiones", "He hecho alguna de las anteriores en el pasado", "No tengo ninguna relación con Moratalaz", "Otros (llevo a mi hijo/a al colegio)"], "values": [114, 15, 10, 5, 1, 3], "base": 133}, {"type": "bar", "title": "¿Cuánto tiempo llevas viviendo o frecuentando Moratalaz de forma habitual?", "subtitle": "133 respuestas", "labels": ["No conozco Moratalaz", "5 años o menos", "Más de 5 años", "Toda mi vida"], "values": [1, 16, 68, 48], "base": 133}, {"type": "bar", "title": "¿Con qué frecuencia realizas actividades de ocio dentro de tu barrio?", "subtitle": "133 respuestas", "labels": ["Nunca / Casi nunca", "De forma ocasional (1-2 veces al mes)", "Varias veces a la semana", "Diariamente"], "values": [1, 21, 57, 54], "base": 133}, {"type": "bar", "title": "¿A qué espacios de ocio o reunión sueles acudir dentro de tu barrio?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["Parques, plazas, jardines o zonas verdes", "Bares, cafeterías, terrazas o restaurantes", "Comercio local o tiendas de barrio", "Centro cultural, biblioteca o centro sociocomunitario", "Instalaciones deportivas / Gimnasio", "Otros"], "values": [122, 102, 97, 96, 59, 7], "base": 133}, {"type": "bar", "title": "¿Dónde prefieres disfrutar de tu tiempo de ocio?", "subtitle": "133 respuestas", "labels": ["Me quedo en mi zona habitual del barrio (unos 15 min a pie de casa)", "Suelo salir fuera del barrio (otros distritos o zonas de la ciudad)", "Me desplazo a otra zona distinta dentro del mismo barrio"], "values": [57, 43, 33], "base": 133}, {"type": "bar", "title": "¿Qué medio de transporte utilizas habitualmente para moverte DENTRO de tu barrio?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["A pie", "Transporte público (autobús, metro, tranvía)", "Coche o moto particular", "Bicicleta, patinete o vehículo de movilidad personal"], "values": [108, 72, 37, 17], "base": 133}, {"type": "bar", "title": "En tu rutina diaria, ¿cuánto tiempo estimas que caminas en total por las calles de tu barrio?", "subtitle": "133 respuestas", "labels": ["Menos de 15 minutos", "Entre 15 y 30 minutos", "Entre 31 y 60 minutos", "Más de 60 minutos"], "values": [8, 50, 47, 28], "base": 133}, {"type": "bar", "title": "¿Con qué motivo te desplazas a otras zonas o sectores de tu barrio?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["Ocio y vida social", "Abastecimiento", "Obligaciones y trámites", "Salud y bienestar", "Movilidad y transporte", "Cuidados y red familiar", "Apenas me desplazo a otras zonas del barrio", "Otros"], "values": [102, 88, 74, 69, 55, 43, 7, 2], "base": 133}, {"type": "bar", "title": "¿En qué espacios notas especialmente el calor?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["En la calle", "En casa", "En transporte público", "En instalaciones deportivas", "En mi lugar de trabajo o estudio", "En restaurantes, bares y terrazas", "En comercios", "Otros: colegios y centros escolares", "Otros"], "values": [118, 63, 37, 22, 18, 14, 9, 4, 2], "base": 133}, {"type": "bar", "title": "¿Qué cosas cambias cuando hace calor?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["Cambio mis horarios", "Salgo menos", "Voy a más lugares con aire acondicionado", "Voy a más parques y zonas verdes", "Cambio mis recorridos", "Cambio mi medio de transporte", "El calor no afecta a mis rutinas", "Otros"], "values": [91, 74, 57, 55, 36, 18, 10, 3], "base": 133}, {"type": "bar", "title": "¿Hay algún lugar de Moratalaz que te haya llamado especialmente la atención por el calor o por la falta de sombra?", "subtitle": "Pregunta abierta: 76 respuestas agrupadas por temas (8 dicen que ninguno en concreto); una respuesta puede mencionar varios lugares", "labels": ["Calles y avenidas sin sombra (Camino de Vinateros, Av. de Moratalaz, Hacienda de Pavones…)", "La Lonja / Las Lonjas", "Parques infantiles", "Colegios y patios escolares", "Cuña Verde (parque, parkour, recinto ferial)", "Intercambiador de Pavones y paradas de autobús", "Plazas (Plaza del Encuentro y otras)", "Polideportivo, piscina y gimnasio", "Otros parques y zonas verdes", "Zonas interbloque y entorno de la vivienda", "Biblioteca Miguel Delibes", "Otros"], "values": [13, 12, 12, 11, 8, 6, 6, 4, 3, 3, 2, 4], "base": 76}, {"type": "col", "title": "Comparando con otros años, ¿cómo percibes el calor este año en Moratalaz?", "subtitle": "133 respuestas · Media: 4,17 sobre 5 (1 = mínimo de la escala, 5 = máximo)", "labels": ["1", "2", "3", "4", "5"], "values": [2, 3, 20, 53, 55], "base": 133}, {"type": "bar", "title": "¿Qué otros cambios has notado con respecto a hace años?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["Hay menos fuentes", "Hay menos lugares frescos", "La vegetación y las zonas verdes han cambiado", "Llevo poco tiempo conociendo Moratalaz", "Otros: no he notado cambios", "Otros: hace más calor o dura más", "Otros"], "values": [56, 52, 40, 18, 6, 5, 2], "base": 133}, {"type": "bar", "title": "Si tu casa no estaba preparada para el calor extremo de los últimos años, ¿qué has hecho al respecto?", "subtitle": "133 respuestas · Respuesta múltiple: los porcentajes suman más de 100 %", "labels": ["Comprar / renovar el aire acondicionado", "Mi casa estaba preparada", "Pasar más tiempo en parques y zonas verdes", "Pasar más tiempo en lugares con aire acondicionado (restaurantes, centros comerciales…)", "Hacer reforma en casa para mejorar el aislamiento", "Otros: comprar o usar ventiladores", "Otros", "Otros: ir a la piscina"], "values": [46, 41, 25, 25, 22, 9, 7, 2], "base": 133}, {"type": "stack", "title": "Valora la piscina de Moratalaz", "subtitle": "Porcentaje de cada valoración (escala 1–4) entre quienes respondieron cada aspecto", "labels": ["Horarios", "Capacidad", "Precios", "Estado de las instalaciones", "Proceso compra entradas", "Cómo de fácil es llegar", "Nota General"], "counts": [[4, 12, 47, 21], [9, 27, 29, 18], [1, 15, 39, 29], [10, 31, 33, 11], [16, 19, 32, 17], [3, 17, 37, 26], [4, 27, 46, 6]], "n": [84, 83, 84, 85, 84, 83, 83], "mean": [3.01, 2.67, 3.14, 2.53, 2.6, 3.04, 2.65]}, {"type": "stack", "title": "Valora las fuentes de Moratalaz", "subtitle": "Porcentaje de cada valoración (escala 1–4) entre quienes respondieron cada aspecto", "labels": ["¿Hay suficientes?", "¿Funcionan?", "¿Son cómodas de usar?", "¿Cuánto alivian el calor?"], "counts": [[53, 49, 15, 2], [32, 57, 24, 5], [23, 58, 26, 10], [15, 40, 38, 24]], "n": [119, 118, 117, 117], "mean": [1.71, 2.02, 2.2, 2.61]}]};
+const RAMP = ["var(--r1)","var(--r2)","var(--r3)","var(--r4)"];
+let mode = "n";
+const pct = (v, b) => (v / b * 100).toFixed(0) + " %";
+const fmt = (v, b) => mode === "n" ? `${v} (${pct(v, b)})` : pct(v, b);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render() {
+  document.getElementById("n").textContent = DATA.n;
+  const main = document.getElementById("main"), nav = document.getElementById("nav");
+  main.innerHTML = ""; nav.innerHTML = "";
+  DATA.charts.forEach((c, i) => {
+    const id = "p" + (i + 1);
+    nav.insertAdjacentHTML("beforeend", `<a href="#${id}">${i + 1}</a>`);
+    let h = `<section id="${id}"><h2>${i + 1}. ${esc(c.title)}</h2><p class="sub">${esc(c.subtitle)}</p>`;
+    if (c.type === "bar") {
+      const max = Math.max(...c.values);
+      c.labels.forEach((l, j) => {
+        const v = c.values[j];
+        h += `<div class="row"><div class="lab">${esc(l)}</div><div class="track">
+          <div class="bar" style="width:${v / max * 78}%" data-tip="${esc(l)}<br><b>${v} personas · ${pct(v, c.base)}</b>"></div>
+          <span class="val">${fmt(v, c.base)}</span></div></div>`;
+      });
+    } else if (c.type === "col") {
+      const max = Math.max(...c.values);
+      h += `<div class="cols">` + c.values.map((v, j) => `<div class="col"><span class="colval">${fmt(v, c.base)}</span>
+        <div class="colbar" style="height:${v / max * 80}%" data-tip="Valoración ${c.labels[j]}<br><b>${v} personas · ${pct(v, c.base)}</b>"></div></div>`).join("") +
+        `</div><div class="collabs">` + c.labels.map(l => `<div>${l}</div>`).join("") + `</div>`;
+    } else if (c.type === "stack") {
+      h += `<div class="legend">Valoración: ` + ["1 (más baja)", "2", "3", "4 (más alta)"].map((t, k) => `<span><i style="background:${RAMP[k]}"></i>${t}</span>`).join("") + `</div>`;
+      c.labels.forEach((l, j) => {
+        const n = c.n[j];
+        h += `<div class="row"><div class="lab">${esc(l)}</div><div><div class="stack">` +
+          c.counts[j].map((v, k) => v ? `<div class="seg s${k + 1}" style="width:${v / n * 100}%;background:${RAMP[k]}"
+            data-tip="${esc(l)} · valoración ${k + 1}<br><b>${v} personas · ${pct(v, n)}</b>">${v / n >= .07 ? (mode === "n" ? v : pct(v, n)) : ""}</div>` : "").join("") +
+          `</div><div class="mean">Media ${String(c.mean[j].toFixed(2)).replace(".", ",")} sobre 4 · ${n} respuestas</div></div></div>`;
+      });
+    }
+    main.insertAdjacentHTML("beforeend", h + "</section>");
+  });
+}
+
+const tip = document.getElementById("tip");
+function showTip(e) {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY - tip.offsetHeight - 10) + "px";
+}
+document.addEventListener("mousemove", showTip);
+document.addEventListener("click", showTip);
+document.getElementById("mode").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  mode = b.dataset.m;
+  document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+render();
+</script>
+</body>
+</html>
